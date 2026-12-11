@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will a PS5 fit under the desk?</title>
+<meta name="claude:search" content="A 3D scale model of an L-shaped office corner desk with drawers, an air purifier, monitor and lamp, used to test whether a PlayStation 5 console fits. Drag the console around the floor or desktop, switch between original, slim and pro models, stand it upright or flat, and read a live fit and airflow verdict. Works like a furniture planner or room fit checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a practical, calm fit check: plain answer first, measurements beside it.
+   IDEA: an architect's planning model: a white scale model of the desk on a stone board.
+   PICTURE: the live 3D desk with a draggable PS5 and a ruled clearance table.
+   COLOUR and TYPE: stone, black and brick on white panels; Schibsted Grotesk throughout.
+   LAYOUT: model large on the left, verdict and controls in a ruled side column; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#6a645c,#a49d93);--rule:light-dark(#d6d1c9,#3a3530);--brick:#c8371e;--ok:light-dark(#1f6b3a,#6cc58a);--warn:light-dark(#9a5b00,#f0b55a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 8px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding:12px max(3vw,16px) 28px}
+.stage{position:relative;align-self:start;position:sticky;top:12px;height:min(80vh,720px);min-height:420px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:var(--panel);padding:4px 8px;border-radius:4px;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.verdict{font-size:26px;font-weight:700;line-height:1.1;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--brick)}
+.why{margin:0;color:var(--mute);font-size:15px}
+h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+select,input[type=number]{width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:6px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-top:1px solid var(--rule)}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:first-child td{border-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:420px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Will a PS5 fit under the desk?</h1>
+<p>A scale model of the corner desk from your video. Drag the console to move it, drag the background to orbit, and pinch or scroll to zoom.</p>
+</header>
+<main>
+<div class="stage" id="stage"><div class="load" id="load">Loading 3D model…</div><div class="hint">Drag the PS5 to move it</div></div>
+<aside>
+<div class="card" aria-live="polite">
+<p class="verdict" id="verdict">Checking…</p>
+<p class="why" id="why"></p>
+</div>
+<div class="card">
+<h2>Console</h2>
+<label for="model">Model</label>
+<select id="model">
+<option value="std">PS5, original (390 × 104 × 260 mm)</option>
+<option value="slim">PS5 Slim (358 × 96 × 216 mm)</option>
+<option value="pro">PS5 Pro (388 × 89 × 216 mm)</option>
+</select>
+<label>Orientation</label>
+<div class="seg" id="orient"><button data-v="up" aria-pressed="true">Upright</button><button data-v="flat" aria-pressed="false">Lying flat</button><button id="spin" aria-pressed="false">Turn 90°</button></div>
+<label>Try a spot</label>
+<div class="seg" id="spots"></div>
+</div>
+<div class="card">
+<h2>Clearances here</h2>
+<table id="tbl"></table>
+<p class="note">Sony recommends about 10 cm of free space around the console for airflow.</p>
+</div>
+<div class="card">
+<h2>Desk measurements</h2>
+<div class="grid2">
+<div><label for="dH">Desk height</label><input type="number" id="dH" value="720" step="5"></div>
+<div><label for="dT">Top thickness</label><input type="number" id="dT" value="25" step="1"></div>
+<div><label for="dD">Desk depth</label><input type="number" id="dD" value="700" step="10"></div>
+<div><label for="dL">Back run length</label><input type="number" id="dL" value="2400" step="10"></div>
+<div><label for="dR">Side run length</label><input type="number" id="dR" value="1500" step="10"></div>
+<div><label for="dP">Drawer unit width</label><input type="number" id="dP" value="430" step="10"></div>
+</div>
+<p class="note">All in millimetres. These are estimates from the video, scaled from a standard office desk height and the air purifier (about 22 cm wide, 36 cm tall). Measure your desk and type the real numbers in to update the verdict.</p>
+</div>
+</aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const MODELS={std:{h:390,w:104,d:260,n:'PS5'},slim:{h:358,w:96,d:216,n:'PS5 Slim'},pro:{h:388,w:89,d:216,n:'PS5 Pro'}};
+const VENT=100;
+const S={model:'std',orient:'up',spin:false,place:'floor',x:180,z:400};
+const $=id=>document.getElementById(id);
+const dims=()=>({H:+$('dH').value||720,T:+$('dT').value||25,D:+$('dD').value||700,L:+$('dL').value||2400,R:+$('dR').value||1500,P:+$('dP').value||430});
+const SPOTS=[
+ {n:'Back corner',f:d=>({place:'floor',x:180,z:400})},
+ {n:'Beside the purifier',f:d=>({place:'floor',x:500,z:d.D+450})},
+ {n:'Next to the drawers',f:d=>({place:'floor',x:d.L-d.P-200,z:250})},
+ {n:'On the desk by the lamp',f:d=>({place:'desk',x:d.L-150,z:200})}
+];
+$('spots').innerHTML=SPOTS.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s.n}</button>`).join('');
+
+/* box helper: [x0,x1,y0,y1,z0,z1] */
+function world(d){
+ const top=d.H-d.T, purR=110;
+ const pz=d.D+450;
+ const obs=[
+  {n:'desk top (back run)',b:[0,d.L,top,d.H,0,d.D],slab:1},
+  {n:'desk top (side run)',b:[0,d.D,top,d.H,d.D,d.R],slab:1},
+  {n:'back modesty panel',b:[0,d.L,100,top,0,20]},
+  {n:'side modesty panel',b:[0,20,100,top,0,d.R]},
+  {n:'drawer unit',b:[d.L-d.P-10,d.L-10,0,top-20,20,620]},
+  {n:'desk leg',b:[d.D-70,d.D-10,0,top,d.R-70,d.R-10]},
+  {n:'air purifier',b:[180-purR,180+purR,0,360,pz-purR,pz+purR],cyl:1},
+  {n:'tote bag',b:[60,330,0,380,pz+150,pz+330],soft:1},
+  {n:'monitor',b:[900,1450,d.H+120,d.H+460,180,215]},
+  {n:'monitor stand',b:[1130,1220,d.H,d.H+130,120,240]},
+  {n:'laptop on stand',b:[320,640,d.H,d.H+200,60,300]},
+  {n:'lamp',b:[1950,2090,d.H,d.H+420,60,200]},
+  {n:'globe',b:[1700,1880,d.H,d.H+340,40,220]},
+  {n:'paper ream',b:[1450,1760,d.H,d.H+50,40,250]}
+ ];
+ return {obs,purR,pz};
+}
+function psBox(d){
+ const m=MODELS[S.model];let sx,sy,sz;
+ if(S.orient==='up'){sx=m.w;sy=m.h;sz=m.d}else{sx=m.h;sy=m.w;sz=m.d}
+ if(S.spin)[sx,sz]=[sz,sx];
+ const y0=S.place==='desk'?d.H:0;
+ return {b:[S.x-sx/2,S.x+sx/2,y0,y0+sy,S.z-sz/2,S.z+sz/2],sx,sy,sz};
+}
+const gap=(a,b)=>{let s=0;for(let i=0;i<3;i++){const g=Math.max(a[2*i]-b[2*i+1],b[2*i]-a[2*i+1],0);s+=g*g}return Math.sqrt(s)};
+const overlap=(a,b)=>gap(a,b)===0&&[0,1,2].every(i=>Math.min(a[2*i+1],b[2*i+1])-Math.max(a[2*i],b[2*i])>0.5);
+const onDesk=(p,d)=>{const pts=[[p[0],p[4]],[p[1],p[4]],[p[0],p[5]],[p[1],p[5]]];return pts.every(([x,z])=>(x>=0&&x<=d.L&&z>=0&&z<=d.D)||(x>=0&&x<=d.D&&z>=d.D&&z<=d.R))};
+
+function evaluate(){
+ const d=dims(),w=world(d),p=psBox(d),m=MODELS[S.model];
+ const relevant=w.obs.filter(o=>S.place==='desk'?o.b[2]>=d.H:o.b[3]<=d.H);
+ const hits=relevant.filter(o=>overlap(p.b,o.b));
+ let near=null,ng=Infinity;
+ for(const o of relevant){if(hits.includes(o))continue;const g=gap(p.b,o.b);if(g<ng){ng=g;near=o}}
+ const room=S.place==='floor'?(d.H-d.T)-p.sy:Infinity;
+ let cls,title,why;
+ if(p.b[0]<0||p.b[4]<0){cls='bad';title='Doesn’t fit here';why='Part of the console is pushed into the wall.'}
+ else if(S.place==='desk'&&!onDesk(p.b,d)){cls='bad';title='Off the edge';why='Part of the console hangs over the edge of the desk.'}
+ else if(hits.length){const soft=hits.every(h=>h.soft);cls=soft?'warn':'bad';title=soft?'Fits if you move the bag':'Doesn’t fit here';why=`It collides with the ${hits.map(h=>h.n).join(' and ')}.`}
+ else if(ng<VENT){cls='warn';title='Fits, but tight for air';why=`Only ${Math.round(ng)} mm from the ${near.n}. Leave about 100 mm so the fans can breathe.`}
+ else{cls='ok';title='Yes, it fits';why=S.place==='floor'?`${m.n} ${S.orient==='up'?'upright':'flat'} sits under the desk with ${Math.round(room)} mm to spare above it.`:`${m.n} sits on the desk with clear space around it.`}
+ $('verdict').className='verdict '+cls;$('verdict').textContent=title;$('why').textContent=why;
+ const rows=[
+  ['Console size (W × H × D)',`${p.sx} × ${p.sy} × ${p.sz} mm`],
+  ['Clear height under desk',`${d.H-d.T} mm`],
+  [S.place==='floor'?'Space above console':'Surface',S.place==='floor'?`${Math.round(room)} mm`:'desktop'],
+  ['Nearest object',near?near.n:'—'],
+  ['Gap to it',near?`${Math.round(ng)} mm`:'—']
+ ];
+ $('tbl').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ return cls;
+}
+
+/* ---------- 3D ---------- */
+const stage=$('stage');
+if(!window.THREE){$('load').textContent='The 3D view could not load. The fit check below still works.';}
+else{
+$('load').remove();
+const k=0.001;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(matchMedia('(prefers-color-scheme: dark)').matches?0x211e1b:0xf3f1ec);
+const cam=new THREE.PerspectiveCamera(42,1,0.01,50);
+cam.position.set(4.3,2.7,4.4);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.target.set(1.0,0.3,0.75);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a857e,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(2.5,4,3.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
+const M={top:mat(0xe9e6c8),edge:mat(0xd8d3b0),grey:mat(0x9aa0a6),dark:mat(0x2b2d31),white:mat(0xf4f4f2),floor:mat(0x3a3f4a),wall:mat(0xdcdad6),lamp:new THREE.MeshStandardMaterial({color:0xfff2c4,emissive:0xffd77a,emissiveIntensity:0.6}),gold:mat(0xc9a24a),bag:mat(0xe8e2d6)};
+let room=new THREE.Group();scene.add(room);
+function box(b,m){const g=new THREE.Mesh(new THREE.BoxGeometry((b[1]-b[0])*k,(b[3]-b[2])*k,(b[5]-b[4])*k),m);g.position.set((b[0]+b[1])/2*k,(b[2]+b[3])/2*k,(b[4]+b[5])/2*k);g.castShadow=g.receiveShadow=true;return g}
+function buildRoom(){
+ scene.remove(room);room=new THREE.Group();scene.add(room);
+ const d=dims(),w=world(d);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,6),M.floor);fl.rotation.x=-Math.PI/2;fl.position.set(1.5,0,1.5);fl.receiveShadow=true;room.add(fl);
+ room.add(box([-40,d.L+400,0,1700,-40,0],M.wall));room.add(box([-40,0,0,1700,0,d.R+300],M.wall));
+ for(const o of w.obs){
+  if(o.slab){room.add(box(o.b,M.top));continue}
+  if(o.cyl){const c=new THREE.Mesh(new THREE.CylinderGeometry(w.purR*k,w.purR*k,0.36,40),M.white);c.position.set(0.18,0.18,w.pz*k);c.castShadow=true;room.add(c);
+   const t=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.005,32),M.dark);t.position.set(0.18,0.3625,w.pz*k);room.add(t);continue}
+  const m=o.n==='drawer unit'?M.grey:o.n.includes('panel')||o.n==='desk leg'?M.grey:o.n==='lamp'?M.lamp:o.n==='globe'?M.gold:o.n==='tote bag'?M.bag:o.n==='paper ream'?mat(0x2236c8):M.dark;
+  room.add(box(o.b,m));
+ }
+ /* drawer fronts */
+ const px0=d.L-d.P-10;for(let i=0;i<3;i++){const y=60+i*200;room.add(box([px0+d.P/2-80,px0+d.P/2+80,y+120,y+135,620,640],M.white))}
+ /* monitor screen face */
+ room.add(box([915,1435,d.H+135,d.H+445,216,219],mat(0x5d6670)));
+ /* keyboard and mat */
+ room.add(box([700,1700,d.H,d.H+4,330,620],mat(0x6c6f74)));room.add(box([820,1260,d.H+4,d.H+30,380,530],M.dark));
+}
+/* PS5 */
+const ps=new THREE.Group();scene.add(ps);
+const halo=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x2fa35a,transparent:true,opacity:0.12,depthWrite:false}));scene.add(halo);
+function buildPS(){
+ ps.clear();const m=MODELS[S.model];
+ const core=new THREE.Mesh(new THREE.BoxGeometry(m.w*0.7*k,m.h*0.96*k,m.d*0.98*k),M.dark);core.castShadow=true;ps.add(core);
+ for(const s of[-1,1]){const pl=new THREE.Mesh(new THREE.BoxGeometry(m.w*0.16*k,m.h*k,m.d*k),M.white);pl.position.x=s*m.w*0.42*k;pl.castShadow=true;ps.add(pl)}
+ const glow=new THREE.Mesh(new THREE.BoxGeometry(m.w*0.7*k,m.h*0.9*k,0.003),new THREE.MeshBasicMaterial({color:0x4f8cff}));glow.position.z=m.d*0.49*k;ps.add(glow);
+}
+function placePS(){
+ const d=dims(),p=psBox(d);
+ ps.rotation.set(0,0,0);if(S.orient==='flat')ps.rotation.z=Math.PI/2;if(S.spin)ps.rotation.y=Math.PI/2;
+ ps.position.set(S.x*k,(p.b[2]+p.b[3])/2*k,S.z*k);
+ halo.scale.set((p.sx+2*VENT)*k,(p.sy+VENT)*k,(p.sz+2*VENT)*k);halo.position.set(S.x*k,(p.b[2]+(p.sy+VENT)/2)*k,S.z*k);
+ const c=evaluate();halo.material.color.set(c==='ok'?0x2fa35a:c==='warn'?0xe09a1a:0xc8371e);halo.material.opacity=c==='ok'?0.10:0.22;
+}
+window._refresh=()=>{buildRoom();buildPS();placePS()};
+/* drag */
+const ray=new THREE.Raycaster(),v=new THREE.Vector2();let drag=false;
+const ndc=e=>{const r=renderer.domElement.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,cam)};
+renderer.domElement.addEventListener('pointerdown',e=>{ndc(e);if(ray.intersectObject(ps,true).length){drag=true;ctl.enabled=false;renderer.domElement.setPointerCapture(e.pointerId)}});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;ndc(e);const d=dims();const y=(S.place==='desk'?d.H:0)*k;const pl=new THREE.Plane(new THREE.Vector3(0,1,0),-y);const pt=new THREE.Vector3();if(ray.ray.intersectPlane(pl,pt)){S.x=Math.round(pt.x/k);S.z=Math.round(pt.z/k);placePS()}});
+const end=()=>{drag=false;ctl.enabled=true};renderer.domElement.addEventListener('pointerup',end);renderer.domElement.addEventListener('pointercancel',end);
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+(function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+}
+const refresh=()=>window._refresh?window._refresh():evaluate();
+const press=(box,sel)=>box.querySelectorAll('button[data-v],button[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(sel(b))));
+$('model').onchange=e=>{S.model=e.target.value;refresh()};
+$('orient').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='spin'){S.spin=!S.spin;b.setAttribute('aria-pressed',String(S.spin))}else{S.orient=b.dataset.v;press($('orient'),x=>x.dataset.v===S.orient)}refresh()};
+$('spots').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S,SPOTS[+b.dataset.i].f(dims()));press($('spots'),x=>x===b);refresh()};
+document.querySelectorAll('.grid2 input').forEach(i=>i.addEventListener('input',refresh));
+refresh();
+}
+</script>
+</body>
+</html>
